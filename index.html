@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جود ❤ حنو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;width:100%;overflow:hidden;}
+  body{
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    background:linear-gradient(135deg,#ffd9e8 0%,#ffeef5 38%,#f3e1ff 70%,#e7d4ff 100%);
+    background-size:300% 300%;animation:bg 10s ease infinite alternate;
+    font-family:"El Messiri",Tahoma,sans-serif;position:relative;
+  }
+  @keyframes bg{0%{background-position:0% 50%;}100%{background-position:100% 50%;}}
+
+  .float{position:absolute;bottom:-40px;animation:rise linear forwards;pointer-events:none;}
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(0);opacity:0;}
+    14%{opacity:1;}
+    100%{transform:translateY(-115vh) rotate(35deg);opacity:0;}
+  }
+
+  .stage{position:relative;z-index:3;display:flex;flex-direction:column;
+    align-items:center;gap:26px;text-align:center;padding:0 22px;animation:enter 1.3s ease both;}
+  @keyframes enter{from{opacity:0;transform:translateY(22px) scale(.95);}to{opacity:1;transform:none;}}
+
+  .row{display:flex;align-items:center;gap:18px;}
+  .name{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:clamp(46px,15vw,120px);line-height:1;
+    background:linear-gradient(120deg,#d6336c,#ff7eb3,#c44ad0);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 3px 8px rgba(214,51,108,.25));}
+
+  /* قلب نابض مرسوم */
+  .heart{position:relative;width:clamp(56px,16vw,120px);height:clamp(56px,16vw,120px);
+    animation:beat 1.1s ease-in-out infinite;}
+  .heart::before,.heart::after{content:"";position:absolute;top:0;width:50%;height:80%;
+    border-radius:50% 50% 0 0;background:linear-gradient(160deg,#ff5a8a,#ff2d6f);
+    box-shadow:0 0 22px rgba(255,45,111,.6),0 0 44px rgba(255,90,138,.4);}
+  .heart::before{right:50%;transform:rotate(-45deg);transform-origin:0 100%;}
+  .heart::after{left:50%;transform:rotate(45deg);transform-origin:100% 100%;}
+  @keyframes beat{0%,100%{transform:scale(1);}15%{transform:scale(1.22);}30%{transform:scale(1);}45%{transform:scale(1.15);}}
+
+  .tag{font-family:"El Messiri";font-weight:700;font-size:clamp(20px,5.5vw,32px);
+    color:#b02a63;text-shadow:0 2px 8px rgba(214,51,108,.18);}
+  .sub{font-family:"El Messiri";font-weight:600;font-size:clamp(15px,4vw,21px);
+    color:#9148c4;letter-spacing:1px;opacity:.95;}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="row">
+      <span class="name">جود</span>
+      <span class="heart"></span>
+      <span class="name">حنو</span>
+    </div>
+    <div class="tag">قلبٌ واحد… نبضُه أنتِ ❤️</div>
+    <div class="sub">أحلى قصة بدت ولا تنتهي ✨</div>
+  </div>
+  <script>
+    const items=['❤️','💕','💗','🌸','✨','💞','🌷'];
+    function fly(){
+      const e=document.createElement('div');e.className='float';
+      e.textContent=items[Math.floor(Math.random()*items.length)];
+      e.style.left=Math.random()*100+'vw';
+      e.style.fontSize=(18+Math.random()*26)+'px';
+      const d=5+Math.random()*5;e.style.animationDuration=d+'s';
+      document.body.appendChild(e);setTimeout(()=>e.remove(),d*1000);
+    }
+    setInterval(fly,360);
+  </script>
+</body>
+</html>
